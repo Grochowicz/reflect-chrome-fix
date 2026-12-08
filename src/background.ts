@@ -90,7 +90,14 @@ function firstTimeSetup(): void {
   // set whitelist
   const whitelist: { [key: string]: string } = {}
   const intentList: { [key: string]: Intent } = {}
-  const blockedSites: string[] = ['facebook.com', 'twitter.com', 'instagram.com', 'youtube.com']
+  const blockedSites: string[] = [
+    'facebook.com',
+    'instagram.com',
+    'threads.com',
+    'tiktok.com',
+    'x.com',
+    'youtube.com',
+  ]
 
   setStorage({
     whitelistedSites: whitelist,
