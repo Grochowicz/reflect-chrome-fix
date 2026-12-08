@@ -183,26 +183,33 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 })
 
 // Load ML model
-const model: nn.IntentClassifier = new nn.IntentClassifier('acc85.95')
+let modelPromise: Promise<nn.IntentClassifier> | undefined
+
+function getModel(): Promise<nn.IntentClassifier> {
+  if (!modelPromise) {
+    modelPromise = nn.IntentClassifier.create('acc85.95')
+  }
+  return modelPromise
+}
 
 // Listen for new signals from non-background scripts
 chrome.runtime.onConnect.addListener((port) => {
   // check comm channel
   switch (port.name) {
     // listens for messages from content scripts
-    case 'intentStatus': {
+    case 'intentStatus':
       port.onMessage.addListener((msg) => intentHandler(port, msg))
-    }
+      break
 
     // listens for messages from popup
-    case 'toggleState': {
+    case 'toggleState':
       port.onMessage.addListener((msg) => toggleStateHandler(port, msg))
-    }
+      break
 
     // listens for block from popup
-    case 'blockFromPopup': {
+    case 'blockFromPopup':
       port.onMessage.addListener((msg) => blockFromPopupHandler(port, msg))
-    }
+      break
   }
 })
 
@@ -222,6 +229,7 @@ async function intentHandler(port: chrome.runtime.Port, msg) {
       return
     }
 
+    const model: nn.IntentClassifier = await getModel()
     // send to nlp model for prediction
     const valid: boolean = await model.predict(intent)
     if (!valid) {

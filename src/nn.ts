@@ -269,7 +269,6 @@ export class IntentClassifier {
   constructor(modelName: string, seq_max_len: number = 75) {
     this.tokenizer = new Tokenizer(modelName, seq_max_len)
     this.modelName = modelName
-    this.loadModel(this.modelName)
   }
 
   async predict(intent: string): Promise<boolean> {
@@ -312,5 +311,11 @@ export class IntentClassifier {
     // to be built and pushed to GPU.
     this.predict('')
     console.log('Model warmed.')
+  }
+
+  static async create(modelName: string): Promise<IntentClassifier> {
+    const classifier = new IntentClassifier(modelName)
+    await classifier.loadModel(modelName)
+    return classifier
   }
 }
