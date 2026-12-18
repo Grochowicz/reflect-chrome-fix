@@ -190,7 +190,7 @@ export class Tokenizer {
 
   private cleanStopWords(inputIntent: string): string {
     const split: string[] = inputIntent.split(' ').filter((word) => {
-      return stop_words.includes(word)
+      return !stop_words.includes(word)
     })
 
     return split.join(' ')
