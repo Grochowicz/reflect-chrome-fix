@@ -192,7 +192,7 @@ export class Tokenizer {
     }
     cleanStopWords(inputIntent) {
         const split = inputIntent.split(' ').filter((word) => {
-            return stop_words.includes(word);
+            return !stop_words.includes(word);
         });
         return split.join(' ');
     }
